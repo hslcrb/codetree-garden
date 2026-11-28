@@ -98,8 +98,11 @@ const term = {
   inDefinedTermSet: { '@type': 'DefinedTermSet', name: '코드트리 정원', creator: { '@type': 'Person', name: '이호세', sameAs: 'https://github.com/hslcrb' } },
 }
 const catalogueLinks = trees.map(tree => `<li><a href="${escape(workPath(tree))}">${escape(tree.title)}</a> · ${escape(tree.author)}</li>`).join('')
+const contributionLinks = process.env.VITE_GITHUB_PENDING === '1'
+  ? '<p>GitHub 접수 준비 중입니다. <a href="./downloads/tree-request.md" download>추천 양식 받기</a> · <a href="./downloads/codetree-garden.zip" download>PR 준비용 소스 받기</a></p>'
+  : '<p><a href="https://github.com/hslcrb/codetree-garden/issues/new?template=tree.yml">코드트리 추천</a> · <a href="https://github.com/hslcrb/codetree-garden/blob/main/CONTRIBUTING.md">PR 기여 안내</a></p>'
 const home = updateMetadata(template, { 'og:image': cover, 'twitter:image': cover })
-  .replace(/<noscript>[\s\S]*?<\/noscript>/i, () => `<noscript><main><h1>코드트리 정원</h1><p>${escape(term.description)}</p><ul>${catalogueLinks}</ul><a href="https://github.com/hslcrb/codetree-garden/issues/new?template=tree.yml">코드트리 추천</a> · <a href="https://github.com/hslcrb/codetree-garden/blob/main/CONTRIBUTING.md">PR 기여 안내</a></main></noscript>`)
+  .replace(/<noscript>[\s\S]*?<\/noscript>/i, () => `<noscript><main><h1>코드트리 정원</h1><p>${escape(term.description)}</p><ul>${catalogueLinks}</ul>${contributionLinks}</main></noscript>`)
 await writeFile(resolve(out, 'index.html'), withHead(home, '', { '@graph': [gallery, term] }))
 if (base) {
   const pages = ['', ...trees.map(workPath)]
@@ -114,3 +117,8 @@ if (base) {
   await writeFile(resolve(out, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${address('sitemap.xml')}\n`)
 }
 console.log(`작품별 정적 소개 페이지 ${trees.length}개 생성`)
+
+if (process.env.VITE_GITHUB_PENDING === '1') {
+  const { prepareDownloads } = await import('./prepare-downloads.mjs')
+  await prepareDownloads()
+}
