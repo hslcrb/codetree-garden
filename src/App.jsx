@@ -1,11 +1,9 @@
 import { useState, useEffect, useRef } from 'react';
 import { trees } from './trees/index.js';
 import HeroArt from './art/HeroArt.jsx';
-import PendingContributions from './PendingContributions.jsx';
 import { Icon, GardenMark } from './Icons.jsx';
 import { filterGallery } from './gallery.js';
 
-const pending = import.meta.env.VITE_GITHUB_PENDING === '1';
 const repo = 'https://github.com/hslcrb/codetree-garden';
 const issueUrl = repo + '/issues/new?template=tree.yml';
 const guideUrl = repo + '/blob/main/CONTRIBUTING.md';
@@ -30,7 +28,7 @@ function Header({ isWork }) {
 }
 function Footer() {
   return <footer className="shell footer"><Brand /><p>큐레이션 <a href="https://github.com/hslcrb">이호세 @hslcrb</a></p>
-    {pending ? <a className="footer-repo" href={home+'downloads/codetree-garden.zip'} download>소스 ZIP <Icon name="book" size={14}/></a> : <a className="footer-repo" href={repo}>GitHub <Icon name="external" size={14} /></a>}</footer>;
+    <a className="footer-repo" href={repo}>GitHub <Icon name="external" size={14} /></a></footer>;
 }
 function Hero() {
   const [reduce, setReduce] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -96,12 +94,12 @@ function Contribution() {
     <span className="section-kicker">Plant a tree</span>
     <h2 id="contribute-title">정원에 한 그루 더.</h2>
     <p className="section-summary">발견한 코드트리를 알려 주거나, 직접 만든 작품을 전시해 보세요.</p>
-    {pending ? <PendingContributions/> : <div className="contribute-grid">
+    <div className="contribute-grid">
       <a className="contribute-option" href={issueUrl}><span className="option-icon"><Icon name="issue" size={24}/></span>
         <div><h3>이슈로 작품 추천</h3><p>원작 링크와 짧은 소개를 남겨 주세요.</p></div><Icon name="external" size={19}/></a>
       <a className="contribute-option" href={guideUrl}><span className="option-icon"><Icon name="pull" size={24}/></span>
         <div><h3>PR로 직접 전시</h3><p>ASCII 컴포넌트와 웹사이트 소개 카드를 함께 보내세요.</p></div><Icon name="external" size={19}/></a>
-    </div>}
+    </div>
   </section>;
 }
 function About() {

@@ -8,4 +8,4 @@
 - 다른 사람이 보면 좋을 장면:
 
 코드트리 정원은 이호세가 모으는 ASCII 트리 도감입니다.
-GitHub 접수가 열린 뒤 위 내용을 ‘코드트리 추가 요청’ 이슈로 보내 주세요.
+작성한 내용을 GitHub의 [코드트리 추가 요청](https://github.com/hslcrb/codetree-garden/issues/new?template=tree.yml) 양식으로 보내 주세요.
