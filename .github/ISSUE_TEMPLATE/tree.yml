@@ -1,0 +1,53 @@
+name: 코드트리 추가 요청
+description: 글자로 그린 트리를 발견하셨나요? 원작 링크와 작가를 알려 주세요.
+title: "[코드트리] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        내가 만든 작품도, 누군가의 정원에서 발견한 작품도 환영해요. 추천해 주시면 운영자가 원작을 확인하고 소개 카드를 만듭니다.
+  - type: input
+    id: title
+    attributes:
+      label: 작품 이름
+      placeholder: 작품에 적힌 제목
+    validations:
+      required: true
+  - type: input
+    id: author
+    attributes:
+      label: 만든 사람
+      placeholder: 작가 이름 또는 공개 계정
+    validations:
+      required: true
+  - type: input
+    id: website
+    attributes:
+      label: 원작 주소
+      description: 직접 감상할 수 있는 웹사이트, 릴스, 영상 또는 작품을 배포한 페이지를 보내 주세요.
+      placeholder: https://
+    validations:
+      required: true
+  - type: dropdown
+    id: medium
+    attributes:
+      label: 원작 형식
+      options:
+        - 웹
+        - 영상
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: 이 트리의 한 장면
+      description: 어떤 문자로 그렸는지, 어디를 보면 재미있는지 한 문장으로 들려주세요.
+    validations:
+      required: true
+  - type: checkboxes
+    id: ascii
+    attributes:
+      label: 전시 기준
+      options:
+        - label: 원작에서 영문자·숫자·ASCII 문장부호 등 인쇄 가능한 ASCII 문자가 트리의 형태를 그리는 장면을 확인했어요.
+          required: true

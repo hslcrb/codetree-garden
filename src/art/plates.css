@@ -1,0 +1,108 @@
+.ascii-plate {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  font-family: "DejaVu Sans Mono", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-ligatures: none;
+  white-space: pre;
+  overflow: visible;
+}
+
+.ascii-plate-hero {
+  --art-rim: #d5e8b1;
+  --art-leaf: #a0c796;
+  --art-shadow: #71a68c;
+  --art-deep: #588874;
+  --art-star: #fff1b2;
+  --art-gold: #f6c873;
+  --art-berry: #ffa18a;
+  --art-bark: #d4ba8d;
+  --art-distant: #568073;
+  --art-mist: #51796e;
+  --art-pine: #739b85;
+  --art-air: #698e80;
+  --art-shine: #dab987;
+}
+.ascii-plate-lisp {
+  background-color: #dce9df;
+  --art-rim: #386b5b;
+  --art-leaf: #245345;
+  --art-shadow: #336e65;
+  --art-deep: #678a78;
+  --art-star: #986219;
+  --art-bark: #536c50;
+  --art-distant: #688e81;
+  --art-mist: #8eafa0;
+  --art-air: #7b9487;
+  --art-shine: #6d7b63;
+}
+.ascii-plate-love {
+  background-color: #492a38;
+  --art-rim: #fbc8ab;
+  --art-leaf: #e69699;
+  --art-shadow: #bc7084;
+  --art-deep: #92556e;
+  --art-star: #fff1be;
+  --art-gold: #ffd581;
+  --art-berry: #ffadbd;
+  --art-bark: #e2a98c;
+  --art-mist: #86576b;
+  --art-air: #8d6278;
+  --art-shine: #dca1a7;
+}
+.ascii-plate-orbit {
+  background-color: #1c2c43;
+  --art-rim: #b7eff8;
+  --art-shadow: #8ec2e0;
+  --art-leaf: #a3d4e8;
+  --art-deep: #5f85b2;
+  --art-star: #e8f7ff;
+  --art-gold: #c6c1eb;
+  --art-air: #6e8ca9;
+  --art-shine: #a5adc8;
+}
+.ascii-plate-melody {
+  background-color: #eee5c9;
+  --art-rim: #727538;
+  --art-leaf: #51551f;
+  --art-shadow: #768449;
+  --art-deep: #8b8963;
+  --art-gold: #9a591b;
+  --art-star: #b56f14;
+  --art-bark: #6a5937;
+  --art-distant: #85845c;
+  --art-mist: #b0a87a;
+  --art-air: #b1a57e;
+  --art-shine: #96783f;
+}
+.ascii-tone-rim { fill: var(--art-rim); }
+.ascii-tone-leaf { fill: var(--art-leaf); }
+.ascii-tone-shadow { fill: var(--art-shadow); }
+.ascii-tone-deep { fill: var(--art-deep); }
+.ascii-tone-star { fill: var(--art-star); }
+.ascii-tone-gold { fill: var(--art-gold); }
+.ascii-tone-berry { fill: var(--art-berry); }
+.ascii-tone-bark { fill: var(--art-bark); }
+.ascii-tone-distant { fill: var(--art-distant); }
+.ascii-tone-mist { fill: var(--art-mist); }
+.ascii-tone-pine { fill: var(--art-pine); }
+.ascii-tone-air { fill: var(--art-air); }
+.ascii-tone-shine { fill: var(--art-shine); }
+
+@keyframes ascii-star-light {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .47; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ascii-plate-hero .ascii-tone-shine,
+  .ascii-plate-hero .ascii-tone-star,
+  .ascii-plate-hero .ascii-tone-berry {
+    animation: ascii-star-light 3.5s ease-in-out infinite;
+  }
+  .ascii-plate-hero .ascii-tone-berry { animation-delay: -1.5s; }
+  .ascii-plate-hero .ascii-tone-shine { animation-duration: 5s; }
+  .ascii-plate-hero[data-playing="false"] tspan { animation-play-state: paused; }
+}

@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: PR로 직접 코드트리 심기
+    url: https://github.com/hslcrb/codetree-garden/blob/main/CONTRIBUTING.md
+    about: ASCII 미리보기 컴포넌트와 작품 소개 카드를 함께 추가하는 방법이에요.
