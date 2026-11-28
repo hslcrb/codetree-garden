@@ -25,7 +25,8 @@ export async function prepareDownloads() {
   try {
     const clean = !execFileSync('git', ['status', '--porcelain'], {cwd: root, stdio:['ignore','pipe','ignore'], encoding:'utf8'}).trim()
     if (clean) {
-      const bundle = execFileSync('git', ['bundle', 'create', '-', 'HEAD'], {cwd:root, stdio:['ignore','pipe','ignore'], maxBuffer:16*1024*1024})
+      const branches = execFileSync('git', ['for-each-ref', '--format=%(refname)', '--points-at=HEAD', 'refs/heads'], {cwd:root, encoding:'utf8'}).trim().split(/\s+/).filter(Boolean)
+      const bundle = execFileSync('git', ['bundle', 'create', '-', 'HEAD', ...branches], {cwd:root, stdio:['ignore','pipe','ignore'], maxBuffer:16*1024*1024})
       files['codetree-garden/codetree-garden.bundle'] = new Uint8Array(bundle)
     }
   } catch { /* A source ZIP without Git metadata can also build the complete site. */ }
